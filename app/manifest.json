@@ -1,0 +1,1 @@
+{ "name": "The Sword Saint", "short_name": "Sword Saint", "start_url": "../index.html", "scope": "../", "display": "fullscreen", "orientation": "landscape", "background_color": "#17141a", "theme_color": "#17141a", "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }] }

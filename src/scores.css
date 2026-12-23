@@ -1,0 +1,10 @@
+/* the high scores: rank, name, score, the signs of those he beat. Comes after the common styles */
+.scores li{grid-template-columns:1.4em 7.2em 3.9em 5.4em;align-items:baseline}.scores em{font-style:normal;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scores .name{overflow:visible}#myname,#mynamed,#mynamed:hover{display:block;width:100%;height:1.3em;min-height:0;margin:0;padding:0;border:0;border-radius:0;outline:0;font:inherit;line-height:1.3;text-align:left;letter-spacing:0;color:var(--red);background:none;box-shadow:0 2px 0 var(--red);white-space:nowrap;-webkit-user-select:text;user-select:text;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+#myname{font-size:max(16px,1em)}#mynamed:focus{color:#fff;background:var(--hot) center/100% 100% no-repeat;box-shadow:none;padding:0 .5em}#myname::placeholder{color:var(--red);opacity:.55}#mynamed.none{opacity:.7}#myname:focus{box-shadow:0 4px 0 var(--red)}
+body.glyphs #myname,body:not(.glyphs) #mynamed,#letters{display:none}#mynamed{overflow:hidden}
+.lettering #letters{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:1.4vh;max-width:min(52vw,900px)}#letters button,body.remote #letters button{min-width:0;min-height:max(44px,7vh);padding:0;font-size:max(17px,2.8vh);color:var(--ink);background:var(--line) 50% 100%/100% 7px no-repeat}#letters button:hover,body.remote #letters button:hover{color:var(--red)}#letters button:focus,body.remote #letters button:focus{color:#fff;background:var(--hot) center/100% 100% no-repeat}
+.lettering h2,.lettering #points,.lettering #best li:not(.mine){display:none}
+@media(max-aspect-ratio:1/1) and (max-width:599px){.scores li{grid-template-columns:1.2em 6em 3.3em 5.2em;gap:.35em}.lettering #letters{max-width:none}}
+#best{font-size:clamp(16px,1.9vw,34px)}
+@media(max-height:460px) and (min-aspect-ratio:1/1){#best,#table{background:rgba(245,223,195,.8);box-shadow:0 0 0 6px rgba(245,223,195,.8)}#best{width:max-content}}

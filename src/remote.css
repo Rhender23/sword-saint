@@ -1,0 +1,7 @@
+/* a television, with its own remote (remote.js): read from across the room, and always one button in the light */
+body.remote button{font-size:max(17px,2.6vh);min-height:max(46px,6.4vh)}body.remote #more button{font-size:max(16px,2.4vh)}body.remote #begin,body.remote .coin{font-size:max(22px,5.4vh)}body.remote nav svg{width:max(20px,3vh);height:max(20px,3vh)}
+body.remote #teach{font-size:max(17px,3vh)}body.remote[data-screen=duel]:not([data-play=ai]):not(.paused) nav{visibility:hidden}body.remote[data-screen=duel] canvas{cursor:none}
+.nogap .menu>*+*,.nogap #more>*+*,.nogap nav>*+*{margin-left:10px}.nogap #card>*+*,.nogap #end>*+*{margin-left:4vw}
+body.remote #paused .desk{display:none}
+/* the television switch on the title, lit while it is on */
+#tv[hidden]{display:none}#more #tv[aria-pressed=true]{color:#fff;background:var(--hot) center/100% 100% no-repeat}

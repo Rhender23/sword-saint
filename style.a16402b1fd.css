@@ -1,0 +1,194 @@
+@font-face{font-family:"Shippori Mincho";font-weight:500;font-display:swap;src:url(app/fonts/ShipporiMincho-Medium.05c86f36d4.woff2) format("woff2")}
+@font-face{font-family:"Shippori Mincho";font-weight:700;font-display:swap;src:url(app/fonts/ShipporiMincho-Bold.bb631c19e1.woff2) format("woff2")}
+@font-face{font-family:"Yuji Boku";font-weight:400;font-display:swap;src:url(app/fonts/YujiBoku-Regular.d33e5eb855.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#1d1a1e;--paper:#f5dfc3;--pale:#f6e6cc;--red:#a8141c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#17141a;overflow:hidden;color:var(--ink);font:500 17px/1.45 "Shippori Mincho",Georgia,serif}
+#stage{position:fixed;top:0;right:0;bottom:0;left:0;margin:auto;width:min(100vw,200vh);height:min(100vh,72vw);overflow:hidden;background:var(--paper);user-select:none;-webkit-user-select:none}
+body[data-screen=duel]:not([data-play=ai]) canvas{cursor:crosshair}canvas{display:block;width:100%;height:100%}
+h1,h2,p{margin:0}h1,h2{font-weight:700;line-height:1.1}
+section{position:absolute;top:0;right:0;bottom:0;left:0;display:none}
+button{font:700 17px/1 "Shippori Mincho",Georgia,serif;color:var(--ink);background:rgba(246,230,204,.9);border:0;padding:0 18px;min-height:46px;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--ink);color:var(--pale)}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}button:disabled{background:rgba(246,230,204,.6);color:var(--ink);cursor:default}
+.menu{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.menu button:first-child{background:var(--red);color:#fff3df}.menu button:first-child:hover{background:var(--ink)}.menu button:first-child:disabled{background:rgba(246,230,204,.75);color:var(--ink)}
+
+[data-screen=load] #load{display:grid;place-items:center;background:var(--paper);font-size:20px}#load i,#self i{display:block;height:6px;background:rgba(29,26,30,.2)}#load i{width:240px;margin-top:10px}#load b{display:block;height:100%;width:0;background:var(--red)}
+[data-screen=title] #title{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4vh 20px 3vh}
+h1{font-size:clamp(28px,4.4vw,60px)}h1 span{display:block;font:400 clamp(70px,min(13vw,26vh),190px)/1 "Yuji Boku",serif;color:var(--red);margin-bottom:.02em}
+#begin,.coin{font-size:clamp(22px,3vw,40px);letter-spacing:.08em;background:none!important;color:var(--red)!important;animation:coin 1.1s steps(1) infinite}#begin{margin-top:auto}#begin.wait,.coin.wait{animation:none;color:var(--ink)!important}.menu .coin{padding-left:0}
+@keyframes coin{0%{opacity:1}62%{opacity:0}}
+#more{margin-top:4px;display:flex;gap:10px}#more button{font-size:16px;background:rgba(245,223,195,.82);padding:0 12px}#more button:hover{background:var(--ink)}
+/* two fighters to watch: left side, right side */
+[data-screen=pick] #pick{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:2vh 6%;padding:5vh 8% 4vh;background:var(--paper)}.side{display:grid;gap:6px;align-content:center}.side button{display:flex;align-items:center;gap:.7em;min-height:44px;height:min(11vh,68px);padding:0 14px;font-size:clamp(16px,2vw,24px);background:none;text-align:left}.side b{font:400 1.7em/1 "Yuji Boku",serif;min-width:2.1em}.side [aria-pressed=true]{background:var(--ink);color:var(--pale)}#side-b button{flex-direction:row-reverse}#side-b b{text-align:right}#pick .menu{grid-column:1/3;justify-content:center;margin:0}
+.scores{list-style:none;margin:0;padding:0;font-size:clamp(18px,2.5vw,32px);font-weight:700}.scores li{display:grid;grid-template-columns:1.4em 4.4em 6.2em;gap:.5em;line-height:1.35}.scores span{text-align:right;font-variant-numeric:tabular-nums}.scores i{font:400 .95em/1.4 "Yuji Boku",serif;text-align:left}.scores .mine{color:var(--red)}.scores[hidden],body:not([data-attract=scores]) #table{display:none}
+[data-attract=scores] h1 span{font-size:clamp(44px,min(7vw,15vh),110px)}#table{margin-top:3vh;background:rgba(245,223,195,.8);padding:.2em .6em}#points{font-size:clamp(24px,3.4vw,48px);font-weight:700;line-height:1.2}#best{font-size:clamp(15px,1.5vw,20px)}#end .menu{margin-top:10px}
+[data-screen=card] #card,[data-screen=end] #end{display:flex;align-items:center;gap:clamp(16px,4vw,64px);padding:4% 8%;background:linear-gradient(90deg,rgba(245,223,195,.97) 35%,rgba(245,223,195,0) 85%)}
+#ring,#verdict{font:400 clamp(110px,24vw,340px)/1 "Yuji Boku",serif;color:var(--ink);flex:none}#card #line{max-width:21em}#card h2,#end h2{font-size:clamp(30px,4.6vw,64px)}#where{font-weight:700}#line,#detail{max-width:32em;margin-top:12px;font-size:clamp(17px,1.6vw,22px)}
+#verdict{color:var(--red);font-size:clamp(80px,17vw,240px)}[data-screen=end] #end{align-items:flex-start;padding-top:5%;background:none}#detail{background:rgba(245,223,195,.72);padding:0 .3em}
+
+#names{display:flex;justify-content:space-between;padding:3% 27%;pointer-events:none;opacity:0;transition:opacity .6s}#names.show{opacity:1}
+#names div{display:flex;flex-direction:column;align-items:center}#names b{font:400 clamp(40px,min(7vw,13vh),104px)/1 "Yuji Boku",serif}#names b i{display:block;font-style:normal}#names span{font-size:clamp(17px,1.9vw,26px);font-weight:700}
+#self{position:absolute;left:3%;top:4%;width:min(24%,230px);display:none;font-size:15px;line-height:1.3;transition:opacity .6s}#self p+p{margin-top:5px}#self b{display:block;height:100%;width:100%;background:var(--ink)}#self .low b{background:var(--red)}
+[data-play=me][data-screen=duel] #self{display:block}[data-play=me] #self.hide{opacity:0}
+#teach{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:max-content;max-width:min(62%,34em);text-align:center;font-size:clamp(17px,1.8vw,24px);background:rgba(246,230,204,.92);padding:.35em .8em;display:none}#teach.on{display:block}#teach b{color:var(--red)}#teach i{font-style:normal;opacity:.75;white-space:nowrap}
+nav svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#sound .off,#sound[aria-pressed=false] .on{display:none}#sound[aria-pressed=false] .off{display:inline}body:not([data-play=learn]) #self span{display:none}body:not([data-play=learn]) #self p+p{margin-top:9px}
+#paused{align-items:center;justify-content:center;gap:2vh clamp(36px,8vw,130px);background:rgba(245,223,195,.94);padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left))}body.paused #paused{display:flex}#paused .menu{flex-direction:column;align-items:stretch;min-width:min(38vw,190px)}body.paused nav:not(#x){display:none}#paused h2{font-size:clamp(28px,3.4vw,46px);margin-bottom:12px}
+
+nav{position:absolute;left:0;right:0;bottom:0;display:none;justify-content:center;gap:6px;padding:6px 8px}nav button{min-height:44px;font-size:15px;padding:0 14px;background:rgba(243,224,196,.7)}[data-screen=duel] nav,[data-screen=end][data-play=ai] nav{display:flex}[data-play=me] #next,[data-play=me] #leave{display:none}[data-play=learn] #next{display:none}[data-play=ai] #pause{display:none}
+/* two thumbs: see touch.js. --k is the size of a button. The fighters stand above the controls (Touch.fit) */
+#touch{position:absolute;top:0;right:0;bottom:0;left:0;display:none;--b:clamp(56px,17vmin,76px);--k:max(44px,calc(var(--b)*var(--size,1)));--w:clamp(196px,27vw,236px);--p:max(84px,calc(var(--k)*1.25));--low:max(8px,env(safe-area-inset-bottom))}body.touch[data-screen=duel]:not([data-play=ai]) #touch{display:block}body.paused #touch{visibility:hidden}
+#touch,#touch *{touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#touch svg{display:block;width:100%;fill:var(--ink);pointer-events:none;overflow:visible}
+/* the pad: two wide sides to walk, up and down between them. --p is its height, --w its width */
+#walk{position:absolute;left:calc(env(safe-area-inset-left) + 16px);bottom:var(--low);width:var(--w);height:var(--p);display:grid;grid-template:1fr 1fr/1.45fr 1fr 1.45fr;gap:3px}
+#walk>*{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:0;border:0;background:rgba(246,230,204,.82);box-shadow:inset 0 0 0 1.5px rgba(29,26,30,.5)}
+#walk [data-x]{grid-row:1/3}#walk [data-x="-1"]{grid-column:1;border-radius:999px 8px 8px 999px}#walk [data-x="1"]{grid-column:3;border-radius:8px 999px 999px 8px}#walk [data-act]{grid-column:2;border-radius:16px 16px 5px 5px}#walk [data-act=sink]{border-radius:5px 5px 16px 16px}
+#walk b svg{width:74%}#walk button svg{width:auto;height:min(74%,38px)}
+/* the stance he is in: red up, red down, or neither */
+#walk .in{box-shadow:inset 0 0 0 2px var(--red)}#walk .in svg{fill:var(--red)}#walk .on{background:var(--ink)}#walk .on svg{fill:var(--pale)}
+#acts{position:absolute;right:calc(env(safe-area-inset-right) + 14px);bottom:var(--low);display:flex;gap:18px}
+#acts button{width:var(--k);height:var(--k);min-height:0;padding:calc(var(--k)*.2);border-radius:50%;background:radial-gradient(closest-side,rgba(246,230,204,.92) 60%,rgba(246,230,204,0))}#acts button:not([data-act=guard]) svg{fill:var(--red)}#acts button.on{background:var(--ink)}#acts button.on:not(#x) svg{fill:var(--pale)}
+#teach svg{height:1.05em;width:1.05em;vertical-align:-.15em;fill:currentColor}
+html,body,#stage{touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}input{user-select:text;-webkit-user-select:text}
+body.touch:not(.paused):not([data-play=ai]) nav :not(#pause):not(svg):not(path){display:none}body.touch nav{bottom:auto;top:max(0px,env(safe-area-inset-top));left:auto;right:env(safe-area-inset-right)}body.touch #self{left:max(3%,env(safe-area-inset-left));width:20%}@media(min-aspect-ratio:1/1){body.touch[data-play=ai] #names{padding-top:56px}}
+@media(min-aspect-ratio:1/1),(min-width:600px){body.touch #stage{width:100%;height:100%}body.touch[data-play=learn] #teach{left:50%;top:2%;max-width:46%;font-size:17px}}
+/* a phone upright: the picture above, the thumbs below it. A tablet has room for the whole picture either way */
+@media(max-aspect-ratio:1/1) and (max-width:599px){#stage{overflow:visible;height:auto;top:0;right:0;bottom:0;left:0;width:100vw;background:none}canvas{height:84vw;background:var(--paper)}#load{bottom:auto;height:84vw}
+#title,#card,#end,#paused{height:100%}[data-screen=title] #title{padding:calc(84vw + 3vh) 16px max(4vh,env(safe-area-inset-bottom));color:var(--pale)}h1 span{font-size:min(30vw,20vh)}#begin{color:#ff5a4e!important}#begin.wait{color:var(--pale)!important}#more button{color:var(--pale);background:none}[data-screen=pick] #pick{padding:8vh 14px 6vh;gap:2vh 10px}.side button{padding:0 8px;gap:.4em}#table{background:none;margin-top:1vh}.scores .mine{color:#ff5a4e}
+[data-screen=card] #card,[data-screen=end] #end{flex-direction:row;align-items:flex-start;gap:20px;background:none;color:var(--pale);padding:calc(84vw + 4vh) 6% 0}#ring{color:var(--pale);font-size:34vw}#verdict{font-size:30vw;color:#ff5a4e}#end .coin{color:#ff5a4e!important}#end .coin.wait{color:var(--pale)!important}#self{width:36%}nav{top:84vw!important;bottom:auto;left:0;right:0}#teach{top:auto;bottom:auto;top:2%;max-width:94%;width:94%}
+#touch{height:100%;--b:min(14vw,13vh,88px);--k:max(44px,min(15.5vw,calc(var(--b)*var(--size,1))));--w:40vw;--p:min(36vw,24vh);--low:max(9vh,env(safe-area-inset-bottom))}#touch svg{fill:var(--pale)}#walk{left:4vw;bottom:max(env(safe-area-inset-bottom),calc(var(--low) + var(--k)/2 - var(--p)/2));grid-template-columns:1.12fr 1fr 1.12fr}#walk>*{background:none;box-shadow:inset 0 0 0 1.5px rgba(246,230,204,.45)}#walk .in{box-shadow:inset 0 0 0 2px #ff5a4e}#walk .in svg{fill:#ff5a4e}#walk .on{background:var(--pale)}#walk .on svg{fill:var(--ink)}#acts{right:calc(17.5vw - 12.5vw*var(--size,1));gap:calc(28px - 20px*var(--size,1))}#acts button{background:none}#acts button:not([data-act=guard]) svg{fill:#ff5a4e}#acts button.on{background:var(--pale)}#acts button.on:not(#x) svg{fill:var(--ink)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* opened from the home screen there are no bars to allow for, and 100% can be too short at first */
+@media(display-mode:standalone) and (min-aspect-ratio:1/1),(display-mode:fullscreen) and (min-aspect-ratio:1/1),(display-mode:standalone) and (min-width:600px),(display-mode:fullscreen) and (min-width:600px){body.touch #stage{height:100vh}}
+/* a tablet is held further up, so the buttons sit higher and a little larger. The browser's own closing button is in the corner of its full screen */
+@media(min-width:600px) and (min-height:600px){#touch{--b:86px;--w:260px;--p:max(112px,calc(var(--k)*1.3));--low:max(7vh,env(safe-area-inset-bottom))}#acts{gap:22px}}
+body.touch.corner #self{top:72px}
+/* he has given up: nothing on the picture but the two men */
+body.yield #touch,body.yield #self,body.yield nav :not(#sound):not(svg):not(path){visibility:hidden}
+/* settings (settings.js): a name and what it is set to. .glass is for thumbs, .desk for keys, .can-full for browsers that have a full screen */
+#set,#binds{display:grid;gap:clamp(4px,1vh,10px);font-size:clamp(17px,1.7vw,22px);font-weight:700}#set p,#binds p{display:flex;align-items:center;gap:6px}#set span,#binds span{flex:1;padding-right:1.6em;white-space:nowrap}#set button,#binds button{font-size:.95em;min-width:6.4em;min-height:44px;padding:0 10px;background:rgba(29,26,30,.09)}#set button:hover,#binds button:hover,#binds [aria-pressed=true]{background:var(--ink);color:var(--pale)}#set #quieter,#set #louder{min-width:44px;font-size:1.4em;padding:0}#set button:disabled{opacity:.35;background:rgba(29,26,30,.09);color:var(--ink)}
+#loud{display:flex;gap:4px;width:6.1em;justify-content:center}#loud b{width:9px;height:24px;background:rgba(29,26,30,.2)}#loud .on{background:var(--red)}#binds button{white-space:nowrap}#binds button::first-letter{text-transform:uppercase}#binds .last button{flex:1}#binds .last span{display:none}
+#paused:not([data-page=keys]) #binds,#paused[data-page=keys] #set,body:not(.touch) .glass,body.touch .desk,body:not(.can-full) p.can-full{display:none!important}
+@media(max-height:460px){#set button,#binds button{min-height:40px}#binds{grid-template-columns:1fr 1fr;column-gap:20px}#binds .last{grid-column:1/3}}
+@media(max-aspect-ratio:1/1) and (max-width:599px){#paused{flex-direction:column;gap:4vh}#paused .menu{flex-direction:row}#set,#binds{width:min(86vw,360px)}}
+/* left-handed: the whole glass is mirrored and the drawings on it turned back. The safe edges change sides with it */
+body.lefty #touch{transform:scaleX(-1);left:calc(env(safe-area-inset-left) - env(safe-area-inset-right));right:calc(env(safe-area-inset-right) - env(safe-area-inset-left))}body.lefty #walk,body.lefty #acts svg{transform:scaleX(-1)}
+
+/* How it all looks: ink, his paper, seal red. style.css says where things are, this file (joined to it by build.js, after it) says what they are made of.
+   The strokes, the stamp and the heads are cut from the original drawings (tools/inkart.py). Everything is a still picture behind plain text, so it costs a slow device nothing. */
+:root{--brush:url(app/ink/swash-ink1.webp);--hot:url(app/ink/swash-red1.webp);--line:url(app/ink/line-ink1.webp);--mark:url(app/ink/line-red1.webp);--sheet:url(stage/rim.webp) 0 0/100% 100% no-repeat,url(stage/paper.webp) 0 0/100% 100% no-repeat;--kanji:"Yuji Boku",serif;--light:#fbecd2}
+
+/* ---- buttons: one stroke of ink, and red for the one that is chosen ---- */
+button,#more button,nav button{color:var(--light);background:var(--brush) center/100% 100% no-repeat;letter-spacing:.02em}
+.menu button,.menu button:first-child,#more button{color:var(--light);background:var(--brush) center/100% 100% no-repeat;font-size:clamp(18px,2vw,30px);min-height:clamp(46px,7.4vh,76px);padding:0 1.9em 0 1.4em}
+button:hover,.menu button:hover,.menu button:first-child:hover,#more button:hover,#set button:hover,#binds button:hover{color:var(--light);background:var(--hot) center/100% 100% no-repeat}
+button:focus{outline:0}
+button:focus-visible,.menu button:focus-visible,.menu button:first-child:focus-visible,#more button:focus-visible{outline:0;color:#fff;background:var(--hot) center/100% 100% no-repeat}
+body.remote button:focus,body.remote .menu button:focus,body.remote #more button:focus{outline:0;color:#fff;background:var(--hot) center/100% 100% no-repeat;transform:scale(1.08)}
+.menu button:disabled,.menu button:first-child:disabled{opacity:.55;color:var(--light);background:var(--brush) center/100% 100% no-repeat}
+
+/* ---- the stamp ---- */
+.seal{display:inline-block;font:400 1em/1.02 var(--kanji);color:var(--light);background:url(app/ink/seal1.webp) center/100% 100% no-repeat;padding:.28em .24em .3em;text-align:center}
+.seal i{display:block;font-style:normal}
+
+/* ---- title ---- */
+h1 span{letter-spacing:.02em;margin-bottom:.04em}h1{font-size:clamp(24px,3.4vw,54px)}
+#title{position:absolute}#title>.seal{position:absolute;left:calc(50% + min(15.5vw,30vh) + 1vw);top:5.4vh;font-size:clamp(17px,min(2.5vw,5vh),44px)}
+#begin,.menu .coin,.menu .coin:first-child{min-height:0;padding:.38em 1.7em .42em 1.3em;color:var(--light)!important;background:var(--hot) center/100% 100% no-repeat!important;font-size:clamp(20px,2.7vw,42px);letter-spacing:.1em;line-height:1;animation:blink 1.1s steps(1) infinite}
+#begin.wait,.menu .coin.wait,.menu .coin.wait:disabled{animation:none;opacity:1;color:var(--ink)!important;background:none!important;padding:0 .3em 0 0;display:flex;align-items:baseline}.wait b{font:400 2.1em/1 var(--kanji);color:var(--red);letter-spacing:.02em}.wait small{font-size:.8em;letter-spacing:0;margin-left:.4em}
+/* with a remote only the chosen button is red */
+body.remote #begin:not(:focus):not(.wait),body.remote .menu .coin:not(:focus):not(.wait){background:var(--brush) center/100% 100% no-repeat!important}
+@keyframes blink{0%{color:var(--light)}62%{color:rgba(251,236,210,0)}}
+body.remote #begin:focus{text-shadow:none}.menu .coin:focus-visible{text-shadow:none}
+#more{margin-top:1.4vh;gap:0}#more button{margin:0 .5vw;font-size:clamp(16px,1.7vw,27px);min-height:clamp(44px,6.4vh,66px)}
+[data-attract=scores] #title>.seal{display:none}#table{background:none;padding:0;margin-top:1.4vh}
+.scores li{grid-template-columns:1.5em 4.4em 5.6em;line-height:1.28}.scores b{font:400 1.05em/1.2 var(--kanji)}.scores i{letter-spacing:.04em}
+
+/* ---- the opening of a duel ---- */
+[data-screen=card] #card{background:linear-gradient(90deg,rgba(245,223,195,.96) 40%,rgba(245,223,195,0) 80%);gap:0}
+#ring{font-size:clamp(130px,min(27vw,62vh),520px);margin-right:3vw}#card>div:last-child,#end>div:last-child{position:relative}
+/* a rule that lists :focus-visible is thrown away whole by older televisions, so it always stands alone */
+.who{display:flex;align-items:flex-start}.who>b:first-child{font:400 clamp(52px,min(8.6vw,19vh),170px)/1 var(--kanji);color:var(--ink)}.who i{display:block;font-style:normal}.who .seal{font-size:clamp(17px,min(2vw,4.4vh),38px);margin:.5em 0 0 .7em}
+#card h2,#end h2{font-size:clamp(22px,2.5vw,46px);margin-top:.35em}#card .menu{margin-top:2.4vh}
+
+@keyframes written{0%{clip-path:inset(0 0 100% 0)}100%{clip-path:inset(0 0 0 0)}}
+
+/* ---- the fight: names, breath and balance, the word to begin and to end ---- */
+#names{padding:3.4% 4%;transition:none}#names b{font-size:clamp(22px,min(3.4vw,7.4vh),66px)}#names b{color:var(--light);background:url(app/ink/stamp1.webp) center/100% 100% no-repeat;padding:.22em .2em .26em}#names span{display:none}
+[data-screen=end] #names,[data-screen=card] #names,body.paused #names{display:none}
+#self{--w:clamp(110px,17vw,300px);left:calc(4% + clamp(22px,min(3.4vw,7.4vh),66px)*1.4 + .8vw);top:4.4%;width:auto;font-size:clamp(14px,1.3vw,22px)}#self p{display:flex;align-items:center;height:1.5em}#self p+p,body:not([data-play=learn]) #self p+p{margin-top:.1em}
+#self em,#self span{text-shadow:0 0 3px #f5dfc3,0 0 3px #f5dfc3,0 0 5px #f5dfc3}#self em{font:400 1.12em/1 var(--kanji);width:2.3em;text-align:right;margin-right:.5em}[data-play=learn] #self em{display:none}[data-play=learn] #self{left:4%}[data-play=learn] #self span{width:4.6em}
+#self i{position:relative;width:var(--w);height:clamp(9px,1.5vh,17px);background:none}#self i::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);opacity:.35}#self b{background:var(--line) 0 50%/var(--w) 100% no-repeat}#self .low b{background-image:var(--mark)}
+#call{position:absolute;left:0;right:0;top:17%;text-align:center;font:400 min(30vh,22vw)/1 var(--kanji);color:var(--ink);pointer-events:none;visibility:hidden}#call i{font-style:normal;display:inline-block;margin:0 .04em}#call.red{color:var(--red);font-size:min(42vh,30vw);top:10%}#call.on{visibility:visible;animation:struck .9s ease-in both}#call.red.on{animation:written .3s ease-out both}[data-screen=end] #call,[data-screen=card] #call,body.paused #call{display:none}
+@keyframes struck{0%{opacity:0;transform:scale(1.25)}14%{opacity:1;transform:scale(1)}66%{opacity:1}100%{opacity:0}}
+nav button,nav button:hover{background:none;color:var(--ink);padding:0 12px}nav button:hover{color:var(--red)}nav button:focus-visible{color:var(--light);background:var(--hot) center/100% 100% no-repeat}nav svg{width:24px;height:24px;stroke-width:2.6}
+#teach{font-size:clamp(17px,1.8vw,36px);background:url(app/ink/swash-pale1.webp) center/100% 100% no-repeat;padding:.55em 2.4em .65em 1.5em;white-space:nowrap}
+
+/* ---- under the thumbs (touch.js measures the boxes: only their looks are set here) ---- */
+#walk>*{position:relative;background:none;box-shadow:none}#walk>*::before,#acts button::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:var(--brush) center/100% 100% no-repeat;opacity:.86;z-index:-1}#walk>*,#acts button{z-index:0}
+#walk [data-x="-1"]::before{transform:scaleX(-1)}#walk [data-act]::before{background-image:url(app/ink/stamp1.webp)}
+#touch svg,#touch #walk svg,#acts button:not([data-act=guard]) svg{fill:var(--light)}
+#walk .in,#walk .on{background:none;box-shadow:none}#walk [data-x].on::before{background-image:var(--hot);opacity:1}#walk .in::before,#walk [data-act].on::before{background-image:url(app/ink/seal1.webp);opacity:1}
+#acts button,#acts button.on{position:relative;background:none}#acts button::before{background-image:url(app/ink/seal1.webp)}#acts [data-act=guard]::before{background-image:url(app/ink/stamp1.webp)}#acts button.on::before{opacity:1;transform:scale(1.12)}
+
+/* ---- the end ---- */
+[data-screen=end] #end{gap:0;padding-top:4.5%}#verdict{font-size:clamp(110px,min(23vw,50vh),440px);margin-right:2vw}#end>.who{margin-right:3vw}#end>.who>b:first-child{font-size:clamp(44px,min(7vw,15vh),140px)}#end h2{margin-top:0}
+#points{font-size:clamp(22px,2.8vw,50px)}#best{font-size:clamp(15px,1.5vw,27px)}#end .menu{margin-top:1.6vh;align-items:center}
+
+@media(max-height:460px) and (min-aspect-ratio:1/1){#end.won #verdict{font-size:28vh;width:36vh;text-align:center}#end.won{padding:3% 2% 0 25%!important}}/* the winner stands beside the sign */
+
+/* ---- menus: a whole sheet of his paper ---- */
+[data-screen=pick] #pick,#paused,[data-screen=load] #load{background:var(--sheet)}
+#load i{height:14px;background:none;position:relative}#load i::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);opacity:.35}#load b{background:var(--mark) 0 50%/240px 100% no-repeat}
+/* the fighters to watch, three by two on each side */
+[data-screen=pick] #pick{padding:4vh 5% 3.4vh;gap:1.4vh 7%}.side{grid-template-columns:repeat(3,1fr);gap:1.6vh 4%}.side button,#side-b button{flex-direction:column;align-items:center;justify-content:flex-start;gap:0;height:auto;min-height:0;padding:0;color:var(--ink);background:none!important;font-size:clamp(14px,1.55vw,25px);text-align:center}
+.face{display:block;width:min(100%,27vh);height:0;padding-top:min(100%,27vh);position:relative;background:url(app/ink/faces1.webp) 0 0/600% 100% no-repeat;filter:none;opacity:.72}.face::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border:2px solid var(--ink)}
+.face[data-id=monk]{background-position:20% 0}.face[data-id=brute]{background-position:40% 0}.face[data-id=ninja]{background-position:60% 0}.face[data-id=archer]{background-position:80% 0}.face[data-id=giant]{background-position:100% 0}
+#side-a .face:not([data-id=musashi]),#side-b .face[data-id=musashi]{transform:scaleX(-1)}
+.side span{padding:.36em 1em .42em .8em;position:relative;color:var(--ink);line-height:1}.side button:hover,body.remote .side button:focus{color:var(--ink)}.side button:focus-visible{color:var(--ink)}body.remote .side button:focus{transform:none}
+.side [aria-pressed=true]{color:var(--light)!important}.side [aria-pressed=true] .face{opacity:1}.side [aria-pressed=true] .face::after{border-width:4px}.side [aria-pressed=true] span{color:var(--light);background:var(--brush) center/100% 100% no-repeat}
+.side button:hover .face,body.remote .side button:focus .face{opacity:1}.side button:focus-visible .face{opacity:1}.side button:hover .face::after,body.remote .side button:focus .face::after{border:5px solid var(--red)}.side button:focus-visible .face::after{border:5px solid var(--red)}
+.side button:hover span,body.remote .side button:focus span{color:#fff;background:var(--hot) center/100% 100% no-repeat}.side button:focus-visible span{color:#fff;background:var(--hot) center/100% 100% no-repeat}
+/* pause */
+#paused h2{font-size:clamp(30px,4vw,66px);margin-bottom:.35em}#paused .menu{gap:1.2vh;margin-top:0}
+#set,#binds{font-size:clamp(17px,1.7vw,34px)}#set span,#binds span{padding-right:1.2em}#set button,#binds button{color:var(--ink);background:var(--line) 50% 100%/100% 7px no-repeat;padding:0 12px}#set button:disabled{color:var(--ink);background:var(--line) 50% 100%/100% 7px no-repeat}
+#set button:hover,#binds button:hover,#binds [aria-pressed=true],body.remote #set button:focus,body.remote #binds button:focus{color:#fff;background:var(--hot) center/100% 100% no-repeat}#set button:focus-visible,#binds button:focus-visible{color:#fff;background:var(--hot) center/100% 100% no-repeat}
+#loud b{width:12px;height:26px;background:var(--ink);opacity:.18;transform:skewX(-9deg)}#loud .on{background:var(--red);opacity:1}
+
+/* on the glass the pause button is in the upper right corner */
+body.touch #names{padding-right:calc(env(safe-area-inset-right) + 62px);padding-left:max(4%,calc(env(safe-area-inset-left) + 10px))}body.touch[data-play=ai] #names{padding-right:max(4%,env(safe-area-inset-right));padding-top:54px}
+body.touch #self{width:auto;left:calc(max(4%,env(safe-area-inset-left) + 10px) + clamp(22px,min(3.4vw,7.4vh),66px)*1.4 + .8vw)}body.touch[data-play=learn] #self{left:max(4%,calc(env(safe-area-inset-left) + 10px))}body.touch.corner #names{padding-top:72px}body.touch.corner #self{top:76px}
+
+/* ---- a phone upright: the picture above, plain paper with ink below ---- */
+@media(max-aspect-ratio:1/1) and (max-width:599px){html,body{background:#f0d9ba}#stage{background:url(stage/paper.webp) 0 0/auto 100%}
+[data-screen=title] #title,[data-screen=card] #card,[data-screen=end] #end{color:var(--ink)}#title>.seal{left:auto;right:7vw;top:calc(84vw + 4vh);font-size:5.4vw}h1 span{font-size:min(27vw,18vh)}h1{font-size:7vw}#begin.wait,#end .coin.wait{color:var(--ink)!important}.scores .mine{color:var(--red)}#more{flex-wrap:nowrap}#more button{margin:0;white-space:nowrap}
+[data-screen=card] #card{background:none;align-items:flex-start}#ring{color:var(--ink);font-size:42vw}#verdict{color:var(--red);font-size:40vw}.who>b:first-child{font-size:19vw}#card h2,#end h2{font-size:7vw}
+[data-screen=end] #end{flex-wrap:wrap;gap:0;padding-top:calc(84vw + 2vh)}#end>.who>b:first-child{font-size:17vw}#end>div:last-child{width:100%;margin-top:1vh}
+#walk>*,#walk .in,#walk .on,#acts button.on{background:none;box-shadow:none}#touch #walk svg,#touch #acts svg,#acts button.on:not(#x) svg{fill:var(--light)}nav button{color:var(--ink)}
+#call{top:14vw}#call.red{top:8vw}body.touch #names,body.touch[data-play=ai] #names{padding:6vw}body.touch #self{left:calc(6vw + 36px);top:6.5vw}
+[data-screen=pick] #pick{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center;background:url(stage/paper.webp) 0 0/auto 100%;padding:3vh 6vw;gap:3vh}#pick .menu{grid-column:1}.face{width:min(100%,14vh);padding-top:min(100%,14vh)}#paused{background:url(stage/paper.webp) 0 0/auto 100%}}
+@media(prefers-reduced-motion:reduce){#begin,.coin{animation:none!important}}
+
+/* on a wide screen his raised sword would reach into the title */
+@media (min-aspect-ratio:3/2) and (max-aspect-ratio:2/1){[data-screen=title] #title{padding-top:2vh}[data-screen=title] h1{transform:scale(.84);transform-origin:50% 0}[data-screen=title] #title>.seal{left:calc(50% + min(10vw,19vh) + .8vw);top:3.4vh;font-size:clamp(15px,min(2.1vw,4.2vh),37px)}}
+
+/* the light version has no close-ups: the names stand between the men, not on them */
+
+/* a television, with its own remote (remote.js): read from across the room, and always one button in the light */
+body.remote button{font-size:max(17px,2.6vh);min-height:max(46px,6.4vh)}body.remote #more button{font-size:max(16px,2.4vh)}body.remote #begin,body.remote .coin{font-size:max(22px,5.4vh)}body.remote nav svg{width:max(20px,3vh);height:max(20px,3vh)}
+body.remote #teach{font-size:max(17px,3vh)}body.remote[data-screen=duel]:not([data-play=ai]):not(.paused) nav{visibility:hidden}body.remote[data-screen=duel] canvas{cursor:none}
+.nogap .menu>*+*,.nogap #more>*+*,.nogap nav>*+*{margin-left:10px}.nogap #card>*+*,.nogap #end>*+*{margin-left:4vw}
+body.remote #paused .desk{display:none}
+/* the television switch on the title, lit while it is on */
+#tv[hidden]{display:none}#more #tv[aria-pressed=true]{color:#fff;background:var(--hot) center/100% 100% no-repeat}
+
+/* the high scores: rank, name, score, the signs of those he beat. Comes after the common styles */
+.scores li{grid-template-columns:1.4em 7.2em 3.9em 5.4em;align-items:baseline}.scores em{font-style:normal;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scores .name{overflow:visible}#myname,#mynamed,#mynamed:hover{display:block;width:100%;height:1.3em;min-height:0;margin:0;padding:0;border:0;border-radius:0;outline:0;font:inherit;line-height:1.3;text-align:left;letter-spacing:0;color:var(--red);background:none;box-shadow:0 2px 0 var(--red);white-space:nowrap;-webkit-user-select:text;user-select:text;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+#myname{font-size:max(16px,1em)}#mynamed:focus{color:#fff;background:var(--hot) center/100% 100% no-repeat;box-shadow:none;padding:0 .5em}#myname::placeholder{color:var(--red);opacity:.55}#mynamed.none{opacity:.7}#myname:focus{box-shadow:0 4px 0 var(--red)}
+body.glyphs #myname,body:not(.glyphs) #mynamed,#letters{display:none}#mynamed{overflow:hidden}
+.lettering #letters{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:1.4vh;max-width:min(52vw,900px)}#letters button,body.remote #letters button{min-width:0;min-height:max(44px,7vh);padding:0;font-size:max(17px,2.8vh);color:var(--ink);background:var(--line) 50% 100%/100% 7px no-repeat}#letters button:hover,body.remote #letters button:hover{color:var(--red)}#letters button:focus,body.remote #letters button:focus{color:#fff;background:var(--hot) center/100% 100% no-repeat}
+.lettering h2,.lettering #points,.lettering #best li:not(.mine){display:none}
+@media(max-aspect-ratio:1/1) and (max-width:599px){.scores li{grid-template-columns:1.2em 6em 3.3em 5.2em;gap:.35em}.lettering #letters{max-width:none}}
+#best{font-size:clamp(16px,1.9vw,34px)}
+@media(max-height:460px) and (min-aspect-ratio:1/1){#best,#table{background:rgba(245,223,195,.8);box-shadow:0 0 0 6px rgba(245,223,195,.8)}#best{width:max-content}}
