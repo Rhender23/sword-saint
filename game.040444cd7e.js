@@ -1866,6 +1866,31 @@ G.Camera = { set(view) { view.tall = 0;
 } };
 })(window);
 
+/* src/swipe.js */
+/* An iPhone held sideways: the browser gives a page no full screen there (only a tablet's does), but it takes its bars away when the page is swept up.
+   So while the bars show, the page behind the picture can be swept, everywhere except on the buttons of a duel, and an arrow at the edge shows it. Once they are gone the page is held again, so no thumb brings them back.
+   Upright nothing changes. Opened from the home screen there are no bars. Inside another page's frame the bars are out of reach. */
+(function (G) {
+'use strict';
+const root = document.documentElement, BAR = 24 /* fewer points than this are no bar */, CALM = 500, phone = /iPhone|iPod/.test(navigator.userAgent), home = navigator.standalone === true || matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
+const short = () => innerWidth > innerHeight && innerHeight < Math.min(screen.width, screen.height) - BAR;
+let timer = 0, fingers = 0;
+const S = G.Swipe = { bars: false,
+  /* may this touch move the page? */
+  open: e => S.bars && !(e.target.closest && e.target.closest('#touch,input')) && !(e.touches && e.touches.length > 1),
+  look() { const wide = innerWidth > innerHeight; S.bars = short(); root.classList.toggle('sideways', wide); root.classList.toggle('bars', S.bars); clearTimeout(timer);
+    /* the bars are back, or he is upright: from the top again, or there would be nothing left to sweep */
+    timer = setTimeout(() => { if (!fingers && scrollY > 0 && (short() || innerWidth < innerHeight)) scrollTo(0, 0); }, CALM); },
+};
+if (!phone || window.top !== window.self) return;
+if (home) { /* begun sideways, iOS 27 keeps room for a clock that is not there. Asking for the edges anew has it measure again */
+  const m = document.querySelector('meta[name=viewport]'), all = m.content, again = () => { if (short()) { m.content = all.replace(',viewport-fit=cover', ''); requestAnimationFrame(() => { m.content = all; }); } };
+  addEventListener('load', () => setTimeout(again, 300)); document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(again, 300); }); return; }
+const arrow = document.createElement('i'); arrow.id = 'swipe'; arrow.setAttribute('aria-hidden', 'true'); arrow.innerHTML = document.querySelector('#walk [data-act=rise]').innerHTML; document.getElementById('stage').append(arrow);
+for (const n of ['touchstart', 'touchend', 'touchcancel']) document.addEventListener(n, e => { fingers = e.touches.length; if (!fingers) S.look(); }, { capture: true, passive: true });
+for (const n of ['resize', 'orientationchange', 'scroll', 'pageshow']) addEventListener(n, S.look); S.look();
+})(window);
+
 /* src/touch.js */
 /* Two thumbs, three buttons. Every press answers as it lands, so nothing waits to find out which it was.
    Left: one pad with four directions. Its two wide sides walk; two quick taps on one of them roll him forward or dash him back, and the first of them has already begun to walk. The middle, above and below, takes a higher or a lower stance, one for each press: his body shows it, and it changes both attacks and the line of the guard.
@@ -1909,7 +1934,7 @@ G.Touch = {
   listen(stage, i) { input = i; pad = $('touch'); walk = $('walk'); mark = [...walk.querySelectorAll('[data-x]')]; acts = [...document.querySelectorAll('#acts button')]; lines = [...walk.querySelectorAll('[data-act]')]; i.ontake = n => { lines[0].classList.toggle('in', n > 0); lines[1].classList.toggle('in', n < 0); walk.dataset.stance = n; }; i.ontake(i.stance);
     pad.addEventListener('pointerdown', down); pad.addEventListener('pointermove', move); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(n, e => lift(e.pointerId));
     /* the page never scrolls, zooms or selects under a thumb */
-    for (const n of ['touchstart', 'touchmove']) document.addEventListener(n, e => { if (n === 'touchmove' || !e.target.closest('button,input') || e.target.closest('#touch')) if (e.cancelable) e.preventDefault(); }, { passive: false });
+    for (const n of ['touchstart', 'touchmove']) document.addEventListener(n, e => { if (G.Swipe.open(e)) return; /* swipe.js: an iPhone sideways, its bars still there */ if (n === 'touchmove' || !e.target.closest('button,input') || e.target.closest('#touch')) if (e.cancelable) e.preventDefault(); }, { passive: false });
     for (const n of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick', 'contextmenu', 'selectstart', 'dragstart']) document.addEventListener(n, e => { if (n === 'contextmenu' || !(e.target.closest && e.target.closest('input'))) e.preventDefault(); }, { passive: false });
     /* sound and full screen are allowed only when a finger lifts, not when it lands */
     document.addEventListener('touchend', e => { if (G.Sound.on && G.Sound.ctx && G.Sound.ctx.state !== 'running') G.Sound.ctx.resume(); if (this.wants || e.target.closest && e.target.closest('#learn,#go')) { this.wants = false; this.full(); } }, true); this.watch(); },
@@ -2411,7 +2436,9 @@ G.Attract = {
   timer: 0,
   listen(coin) { const up = () => body.dataset.screen === 'title', other = e => e.target.closest && e.target.closest('#learn, #watch, #tv, nav');
     addEventListener('keydown', e => { if (!up() || e.repeat || e.ctrlKey || e.metaKey || e.altKey || QUIET.test(e.key) || other(e)) return; e.preventDefault(); coin(); }, true);
-    addEventListener('pointerdown', e => { if (up() && !other(e)) { e.preventDefault(); coin(); } }, true); },
+    /* where the page can be swept (swipe.js) the coin waits for the finger to lift, and a sweep, which the browser takes for itself, is none */
+    let down = 0; for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { const was = down; down = 0; if (was && n === 'pointerup' && up() && Math.abs(e.clientY - was) < 12) coin(); }, true);
+    addEventListener('pointerdown', e => { if (up() && !other(e)) { if (Swipe.open(e)) { down = e.clientY || 1; return; } e.preventDefault(); coin(); } }, true); },
   show(at = 'title') { clearTimeout(this.timer); const some = Scores.list.length > 0; body.dataset.attract = at; if (at === 'scores') Scores.draw(document.getElementById('table')); this.timer = setTimeout(() => { if (body.dataset.screen === 'title') this.show(at === 'title' && some ? 'scores' : 'title'); }, at === 'title' ? TITLE : SCORES); },
 };
 })(window);

@@ -192,3 +192,9 @@ body.glyphs #myname,body:not(.glyphs) #mynamed,#letters{display:none}#mynamed{ov
 @media(max-aspect-ratio:1/1) and (max-width:599px){.scores li{grid-template-columns:1.2em 6em 3.3em 5.2em;gap:.35em}.lettering #letters{max-width:none}}
 #best{font-size:clamp(16px,1.9vw,34px)}
 @media(max-height:460px) and (min-aspect-ratio:1/1){#best,#table{background:rgba(245,223,195,.8);box-shadow:0 0 0 6px rgba(245,223,195,.8)}#best{width:max-content}}
+
+/* an iPhone sideways (swipe.js): a page taller than the screen, with the picture fixed before it */
+html.sideways{height:auto;overflow:visible;touch-action:pan-y}html.sideways body{height:calc(100vh + 400px);overflow:visible;touch-action:pan-y}html.sideways #stage{touch-action:pan-y;overflow:clip;overscroll-behavior:auto}
+#swipe{display:none;position:absolute;right:calc(env(safe-area-inset-right) + 34px);top:24%;width:50px;height:60px;margin-top:-30px;pointer-events:none;animation:swipe 1.6s ease-in-out infinite}#swipe svg{display:block;width:100%;height:100%;fill:var(--red)}
+html.bars #swipe{display:block}html.bars body[data-screen=duel] #swipe,html.bars body[data-screen=load] #swipe{display:none}
+@keyframes swipe{0%{transform:translateY(34px);opacity:0}35%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
